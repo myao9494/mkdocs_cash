@@ -1,0 +1,86 @@
+# MkDocsサイト設定ファイル
+# キャッシュ制御機能付きの静的サイト生成設定
+
+site_name: 'キャッシュ制御対応MkDocsサイト'
+site_description: 'キャッシュクリア不要で常に最新情報を表示するMkDocsサイト'
+site_author: 'Your Name'
+
+# テーマ設定
+theme:
+  name: 'material'
+  custom_dir: 'overrides'
+  language: 'ja'
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.share
+  palette:
+    - scheme: default
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-7
+        name: ダークモードに切り替え
+    - scheme: slate
+      primary: blue
+      accent: blue
+      toggle:
+        icon: material/brightness-4
+        name: ライトモードに切り替え
+
+# ドキュメントディレクトリ
+docs_dir: 'docs'
+
+# ビルド出力ディレクトリ
+site_dir: 'site'
+
+# ナビゲーション構造
+nav:
+  - ホーム: 'index.md'
+  - 仕様: '仕様.md'
+  - 実装ガイド: '実装ガイド.md'
+  - Windows環境セットアップ: 'Windows環境セットアップガイド.md'
+
+# 拡張機能
+markdown_extensions:
+  - admonition
+  - codehilite:
+      guess_lang: false
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.inlinehilite
+  - pymdownx.magiclink
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tabbed
+  - pymdownx.tilde
+
+# プラグイン
+plugins:
+  - search:
+      lang: ja
+
+# 追加CSS（キャッシュバスティング対象）
+extra_css:
+  - 'css/custom.css'
+
+# 追加JavaScript（キャッシュバスティング対象）
+extra_javascript:
+  - 'js/custom.js'
+
+# サイト情報
+extra:
+  version: '1.0.0'
+  generator: false

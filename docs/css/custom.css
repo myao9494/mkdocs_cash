@@ -1,0 +1,98 @@
+/**
+ * カスタムCSS - キャッシュバスティングテスト用
+ * このファイルはキャッシュバスティング機能のテスト対象です
+ */
+
+/* サイト全体のカスタマイズ */
+:root {
+    --cache-buster-color: #2196F3;
+    --updated-color: #4CAF50;
+}
+
+/* キャッシュバスティング情報の表示スタイル */
+.cache-info {
+    background-color: #f5f5f5;
+    border-left: 4px solid var(--cache-buster-color);
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+.cache-info::before {
+    content: "🔄 ";
+    color: var(--cache-buster-color);
+}
+
+/* 更新日時の表示スタイル */
+.build-info {
+    background-color: #e8f5e8;
+    border: 1px solid var(--updated-color);
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-align: center;
+    margin: 20px 0;
+    font-size: 0.85em;
+    color: #2e7d32;
+}
+
+/* ファイル構成の表示改善 */
+.file-tree {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    padding: 16px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+/* コードブロックのカスタマイズ */
+.codehilite {
+    border-radius: 6px;
+    margin: 16px 0;
+}
+
+.codehilite pre {
+    padding: 16px;
+    line-height: 1.5;
+}
+
+/* 注意書きボックス */
+.admonition {
+    margin: 20px 0;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* リンクのホバー効果 */
+a:hover {
+    text-decoration: underline;
+    transition: all 0.2s ease;
+}
+
+/* ナビゲーションのカスタマイズ */
+.md-nav__item--active > .md-nav__link {
+    color: var(--cache-buster-color);
+    font-weight: 600;
+}
+
+/* フッターのスタイル調整 */
+.md-footer-meta {
+    border-top: 1px solid #e0e0e0;
+}
+
+/* レスポンシブ対応 */
+@media screen and (max-width: 768px) {
+    .cache-info, .build-info {
+        margin: 12px 0;
+        padding: 10px 12px;
+        font-size: 0.8em;
+    }
+    
+    .file-tree {
+        font-size: 0.8em;
+        padding: 12px;
+    }
+}

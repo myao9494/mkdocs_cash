@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{# キャッシュ制御のためのカスタムメタタグを追加 #}
+{% block extrahead %}
+  {{ super() }}
+  
+  {# キャッシュを無効化するメタタグ #}
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  {# ブラウザキャッシュを防ぐための追加設定 #}
+  <meta name="cache-control" content="no-cache">
+  <meta name="expires" content="0">
+  <meta name="pragma" content="no-cache">
+  
+  {# バージョン情報をHTMLコメントに埋め込み #}
+  <!-- ビルド日時: {{ build_date_utc.strftime('%Y-%m-%d %H:%M:%S UTC') }} -->
+  <!-- キャッシュバスター: {{ build_date_utc.strftime('%Y%m%d%H%M%S') }} -->
+  
+{% endblock %}
+
+{# フッターにバージョン情報を追加（オプション） #}
+{% block footer %}
+  {{ super() }}
+  <div style="text-align: center; font-size: 0.8em; color: #666; margin-top: 20px;">
+    最終更新: {{ build_date_utc.strftime('%Y年%m月%d日 %H:%M') }} UTC
+  </div>
+{% endblock %}
